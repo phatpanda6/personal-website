@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Shape Positioning matching your original design */
+.shape {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.1s ease-out; /* Smooth movement */
+}
+
+/* Hover underline effect */
+.link-hover {
+  position: relative;
+}
+.link-hover::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  right: 0;
+  height: 3px;
+  width: 0;
+  transition: all 300ms ease;
+}
+.link-hover:hover::after {
+  left: 0;
+  width: 100%;
+}
